@@ -16,11 +16,7 @@ android {
     if (localPropertiesFile.exists()) {
         properties.load(FileInputStream(localPropertiesFile))
     }
-    
-    val admobAppId = properties.getProperty("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
-    val admobBannerAdUnitId = properties.getProperty("ADMOB_BANNER_AD_UNIT_ID") ?: "ca-app-pub-3940256099942544/6300978111"
-    val admobInterstitialAdUnitId = properties.getProperty("ADMOB_INTERSTITIAL_AD_UNIT_ID") ?: "ca-app-pub-3940256099942544/1033173712"
-    
+
     val propKeystorePassword = properties.getProperty("KEYSTORE_PASSWORD")
     val propKeyAlias = properties.getProperty("KEY_ALIAS")
     val propKeyPassword = properties.getProperty("KEY_PASSWORD")
@@ -33,9 +29,6 @@ android {
         targetSdk = 36
         versionCode = 7
         versionName = "1.3.0"
-        manifestPlaceholders["admobAppId"] = admobAppId
-        buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$admobBannerAdUnitId\"")
-        buildConfigField("String", "ADMOB_INTERSTITIAL_AD_UNIT_ID", "\"$admobInterstitialAdUnitId\"")
     }
 
     signingConfigs {
@@ -150,8 +143,4 @@ dependencies {
 
   // Coil
   implementation(libs.coil.compose)
-
-  // AdMob
-  implementation(libs.play.services.ads)
-  implementation(libs.user.messaging.platform)
 }

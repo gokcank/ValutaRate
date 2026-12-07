@@ -44,8 +44,3 @@
 # --- Kotlin coroutines ---
 -dontwarn kotlinx.coroutines.**
 -keep class kotlinx.coroutines.** { *; }
-
-# --- AdMob / Google Play Services ---
--keep public class com.google.android.gms.ads.** { *; }
--keep public class com.google.ads.** { *; }
--dontwarn com.google.android.gms.**
