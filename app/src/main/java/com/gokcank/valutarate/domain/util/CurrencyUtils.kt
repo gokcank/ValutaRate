@@ -114,7 +114,7 @@ object CurrencyUtils {
     fun getCurrencyName(code: String, languageCode: String): String {
         return try {
             val currency = Currency.getInstance(code)
-            currency.getDisplayName(Locale(languageCode))
+            currency.getDisplayName(Locale.forLanguageTag(languageCode))
         } catch (e: Exception) {
             code
         }

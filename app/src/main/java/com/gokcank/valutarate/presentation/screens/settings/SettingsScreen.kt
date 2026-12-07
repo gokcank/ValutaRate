@@ -70,7 +70,7 @@ fun SettingsScreen(
 
             // App Theme Selector (Light/Dark/System)
             Text(
-                text = "Görünüm Modu / Appearance Mode",
+                text = strings.appearanceMode,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(bottom = 0.dp)
@@ -87,9 +87,9 @@ fun SettingsScreen(
                     com.gokcank.valutarate.data.preferences.AppTheme.values().forEach { theme ->
                         val isSelected = currentAppTheme == theme
                         val displayName = when (theme) {
-                            com.gokcank.valutarate.data.preferences.AppTheme.SYSTEM -> "Sistem"
-                            com.gokcank.valutarate.data.preferences.AppTheme.LIGHT -> "Açık"
-                            com.gokcank.valutarate.data.preferences.AppTheme.DARK -> "Koyu"
+                            com.gokcank.valutarate.data.preferences.AppTheme.SYSTEM -> strings.themeSystem
+                            com.gokcank.valutarate.data.preferences.AppTheme.LIGHT -> strings.themeLight
+                            com.gokcank.valutarate.data.preferences.AppTheme.DARK -> strings.themeDark
                         }
                         Box(
                             modifier = Modifier
@@ -264,7 +264,7 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "${strings.appVersionLabel} v${com.gokcank.valutarate.BuildConfig.VERSION_NAME}",
+                        text = "${strings.appVersionLabel} v${com.gokcank.valutarate.BuildConfig.VERSION_NAME} (${com.gokcank.valutarate.BuildConfig.VERSION_CODE})",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -318,7 +318,7 @@ fun SettingsScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.clickable {
                                 val lang = if (currentLanguage == AppLanguage.TR) "tr" else "en"
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://gokcank.vercel.app/$lang"))
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://gokcank.github.io/$lang"))
                                 context.startActivity(intent)
                             }.padding(8.dp)
                         ) {
@@ -331,7 +331,7 @@ fun SettingsScreen(
                     TextButton(
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW).apply {
-                                data = Uri.parse("https://raw.githubusercontent.com/gokcank/ValutaRate/master/PRIVACY_POLICY.md")
+                                data = Uri.parse("https://raw.githubusercontent.com/gokcank/ValutaRate/refs/heads/master/PRIVACY_POLICY.md")
                             }
                             context.startActivity(intent)
                         }

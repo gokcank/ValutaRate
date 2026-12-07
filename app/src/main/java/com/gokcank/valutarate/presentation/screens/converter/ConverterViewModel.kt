@@ -107,7 +107,7 @@ class ConverterViewModel @Inject constructor(
             }
 
             if (results.isEmpty() && allCurrencies.size > 1) {
-                _uiState.value = ConverterUiState.Error("Çeviri yapılamadı.")
+                _uiState.value = ConverterUiState.Error()
             } else {
                 _uiState.value = ConverterUiState.Success(results.sortedBy { it.toCurrency }, _lastUpdated, _isOffline)
             }
@@ -129,5 +129,5 @@ sealed interface ConverterUiState {
         val lastUpdated: Long = 0L,
         val isOffline: Boolean = false
     ) : ConverterUiState
-    data class Error(val message: String) : ConverterUiState
+    data class Error(val message: String? = null) : ConverterUiState
 }

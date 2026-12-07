@@ -71,7 +71,8 @@ object ImageShareUtils {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             isAntiAlias = true
         }
-        val dateStr = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale(languageCode)).format(Date())
+        val shareLocale = Locale.forLanguageTag(languageCode)
+        val dateStr = SimpleDateFormat("dd MMM yyyy, HH:mm", shareLocale).format(Date())
         canvas.drawText(dateStr, 80f, 240f, datePaint)
 
         // Conversion Header
@@ -81,8 +82,8 @@ object ImageShareUtils {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             isAntiAlias = true
         }
-        canvas.drawText("${String.format("%.2f", amount)} $fromCurrency $isEqualTo", 80f, 380f, headerPaint)
-        
+        canvas.drawText("${String.format(shareLocale, "%.2f", amount)} $fromCurrency $isEqualTo", 80f, 380f, headerPaint)
+
         // Results
         val resultPaint = Paint().apply {
             color = Color.WHITE
@@ -92,7 +93,7 @@ object ImageShareUtils {
         }
         var yPos = 520f
         for (result in results) {
-            val resText = "${String.format("%.2f", result.result)} ${result.toCurrency}"
+            val resText = "${String.format(shareLocale, "%.2f", result.result)} ${result.toCurrency}"
             canvas.drawText("• $resText", 80f, yPos, resultPaint)
             yPos += 120f
         }

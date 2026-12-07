@@ -152,7 +152,7 @@ fun ConverterScreen(
                 is ConverterUiState.Error -> {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
-                            text = state.message,
+                            text = state.message ?: strings.conversionFailed,
                             color = MaterialTheme.colorScheme.error
                         )
                     }
@@ -177,11 +177,12 @@ fun ConverterScreen(
                     if (filteredResults.isEmpty()) {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(
-                                text = "No conversions available.",
+                                text = strings.noConversionsAvailable,
                                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
                             )
                         }
                     } else {
+                        val numberLocale = remember(strings.languageCode) { java.util.Locale.forLanguageTag(strings.languageCode) }
                         androidx.compose.foundation.lazy.LazyColumn(
                             verticalArrangement = Arrangement.spacedBy(0.dp),
                             contentPadding = PaddingValues(top = 8.dp, bottom = 80.dp),
@@ -210,7 +211,7 @@ fun ConverterScreen(
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = "${String.format("%.2f", result.result)} ${CurrencyUtils.getCurrencySymbol(result.toCurrency)}",
+                                            text = "${String.format(numberLocale, "%.2f", result.result)} ${CurrencyUtils.getCurrencySymbol(result.toCurrency)}",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onBackground

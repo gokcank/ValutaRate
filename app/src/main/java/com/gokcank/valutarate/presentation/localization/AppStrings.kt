@@ -44,7 +44,13 @@ data class AppStrings(
     val isEqualTo: String,
     val chartDays: String,
     val noHistoricalData: String,
-    val tapChartForDetails: String
+    val tapChartForDetails: String,
+    val appearanceMode: String,
+    val themeSystem: String,
+    val themeLight: String,
+    val themeDark: String,
+    val noConversionsAvailable: String,
+    val conversionFailed: String
 )
 
 val enStrings = AppStrings(
@@ -81,7 +87,13 @@ val enStrings = AppStrings(
     isEqualTo = "is equal to:",
     chartDays = "{days} Days",
     noHistoricalData = "No historical data found.",
-    tapChartForDetails = "Tap chart for details"
+    tapChartForDetails = "Tap chart for details",
+    appearanceMode = "Appearance Mode",
+    themeSystem = "System",
+    themeLight = "Light",
+    themeDark = "Dark",
+    noConversionsAvailable = "No conversions available.",
+    conversionFailed = "Conversion failed."
 )
 
 val trStrings = AppStrings(
@@ -118,7 +130,13 @@ val trStrings = AppStrings(
     isEqualTo = "eşittir:",
     chartDays = "{days} Gün",
     noHistoricalData = "Geçmiş veri bulunamadı.",
-    tapChartForDetails = "Detay için grafiğe dokunun"
+    tapChartForDetails = "Detay için grafiğe dokunun",
+    appearanceMode = "Görünüm Modu",
+    themeSystem = "Sistem",
+    themeLight = "Açık",
+    themeDark = "Koyu",
+    noConversionsAvailable = "Kullanılabilir çeviri yok.",
+    conversionFailed = "Çeviri yapılamadı."
 )
 
 val deStrings = AppStrings(
@@ -155,7 +173,13 @@ val deStrings = AppStrings(
     isEqualTo = "entspricht:",
     chartDays = "{days} Tage",
     noHistoricalData = "Keine historischen Daten gefunden.",
-    tapChartForDetails = "Für Details auf das Diagramm tippen"
+    tapChartForDetails = "Für Details auf das Diagramm tippen",
+    appearanceMode = "Erscheinungsbild",
+    themeSystem = "System",
+    themeLight = "Hell",
+    themeDark = "Dunkel",
+    noConversionsAvailable = "Keine Umrechnungen verfügbar.",
+    conversionFailed = "Umrechnung fehlgeschlagen."
 )
 
 val frStrings = AppStrings(
@@ -192,7 +216,13 @@ val frStrings = AppStrings(
     isEqualTo = "est égal à :",
     chartDays = "{days} Jours",
     noHistoricalData = "Aucune donnée historique trouvée.",
-    tapChartForDetails = "Touchez le graphique pour plus de détails"
+    tapChartForDetails = "Touchez le graphique pour plus de détails",
+    appearanceMode = "Apparence",
+    themeSystem = "Système",
+    themeLight = "Clair",
+    themeDark = "Sombre",
+    noConversionsAvailable = "Aucune conversion disponible.",
+    conversionFailed = "Échec de la conversion."
 )
 
 val LocalAppStrings = staticCompositionLocalOf { enStrings }
