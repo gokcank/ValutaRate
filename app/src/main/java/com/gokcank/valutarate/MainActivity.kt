@@ -2,7 +2,10 @@ package com.gokcank.valutarate
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -30,6 +33,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.Color
 
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.gokcank.valutarate.data.preferences.ThemePreference
@@ -63,6 +67,28 @@ class MainActivity : ComponentActivity() {
                 com.gokcank.valutarate.data.preferences.AppTheme.DARK -> true
                 com.gokcank.valutarate.data.preferences.AppTheme.LIGHT -> false
                 com.gokcank.valutarate.data.preferences.AppTheme.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
+
+            DisposableEffect(isDarkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = if (isDarkTheme) {
+                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(
+                            android.graphics.Color.TRANSPARENT,
+                            android.graphics.Color.TRANSPARENT
+                        )
+                    },
+                    navigationBarStyle = if (isDarkTheme) {
+                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(
+                            android.graphics.Color.TRANSPARENT,
+                            android.graphics.Color.TRANSPARENT
+                        )
+                    }
+                )
+                onDispose {}
             }
             
             val appStrings = when (appLanguage) {
@@ -130,6 +156,7 @@ fun ValutaRateAppContent(themePalette: ThemePalette = ThemePalette.PURPLE, isDar
         
         Scaffold(
             containerColor = Color.Transparent,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
             bottomBar = {
                 BottomNavigationBar(navController = navController, currentRoute = currentRoute)
             }
@@ -137,7 +164,9 @@ fun ValutaRateAppContent(themePalette: ThemePalette = ThemePalette.PURPLE, isDar
             NavHost(
                 navController = navController,
                 startDestination = Screen.Home.route,
-                modifier = Modifier.padding(innerPadding),
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding),
                 enterTransition = {
                     androidx.compose.animation.fadeIn(animationSpec = androidx.compose.animation.core.tween(280)) + 
                     androidx.compose.animation.slideInHorizontally(animationSpec = androidx.compose.animation.core.tween(280)) { fullWidth -> fullWidth / 5 }
