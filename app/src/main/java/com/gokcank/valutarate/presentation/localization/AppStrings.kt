@@ -41,7 +41,10 @@ data class AppStrings(
     val offlinePrefix: String,
     val timeUntilUpdate: String,
     val shareTitle: String,
-    val isEqualTo: String
+    val isEqualTo: String,
+    val chartDays: String,
+    val noHistoricalData: String,
+    val tapChartForDetails: String
 )
 
 val enStrings = AppStrings(
@@ -75,7 +78,10 @@ val enStrings = AppStrings(
     offlinePrefix = "Offline - ",
     timeUntilUpdate = "Time until update: ",
     shareTitle = "Share Exchange Rates",
-    isEqualTo = "is equal to:"
+    isEqualTo = "is equal to:",
+    chartDays = "{days} Days",
+    noHistoricalData = "No historical data found.",
+    tapChartForDetails = "Tap chart for details"
 )
 
 val trStrings = AppStrings(
@@ -109,7 +115,10 @@ val trStrings = AppStrings(
     offlinePrefix = "Çevrimdışı - ",
     timeUntilUpdate = "Güncellemeye Kalan: ",
     shareTitle = "Kurları Paylaş",
-    isEqualTo = "eşittir:"
+    isEqualTo = "eşittir:",
+    chartDays = "{days} Gün",
+    noHistoricalData = "Geçmiş veri bulunamadı.",
+    tapChartForDetails = "Detay için grafiğe dokunun"
 )
 
 val deStrings = AppStrings(
@@ -143,7 +152,10 @@ val deStrings = AppStrings(
     offlinePrefix = "Offline - ",
     timeUntilUpdate = "Zeit bis zum Update: ",
     shareTitle = "Wechselkurse teilen",
-    isEqualTo = "entspricht:"
+    isEqualTo = "entspricht:",
+    chartDays = "{days} Tage",
+    noHistoricalData = "Keine historischen Daten gefunden.",
+    tapChartForDetails = "Für Details auf das Diagramm tippen"
 )
 
 val frStrings = AppStrings(
@@ -177,7 +189,10 @@ val frStrings = AppStrings(
     offlinePrefix = "Hors ligne - ",
     timeUntilUpdate = "Temps avant la mise à jour : ",
     shareTitle = "Partager les taux de change",
-    isEqualTo = "est égal à :"
+    isEqualTo = "est égal à :",
+    chartDays = "{days} Jours",
+    noHistoricalData = "Aucune donnée historique trouvée.",
+    tapChartForDetails = "Touchez le graphique pour plus de détails"
 )
 
 val LocalAppStrings = staticCompositionLocalOf { enStrings }

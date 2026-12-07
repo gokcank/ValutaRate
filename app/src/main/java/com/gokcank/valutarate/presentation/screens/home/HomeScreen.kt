@@ -167,11 +167,18 @@ fun HomeScreen(
                 containerColor = Color.Transparent,
                 dragHandle = null
             ) {
+                val sheetContainerColor = if (com.gokcank.valutarate.ui.theme.LocalIsDarkTheme.current) {
+                    Color(0xFF1A1F2E).copy(alpha = 0.94f)
+                } else {
+                    Color(0xFFF6F8FC).copy(alpha = 0.94f)
+                }
+
                 GlassCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(24.dp),
+                    containerColor = sheetContainerColor
                 ) {
                     Column(
                         modifier = Modifier
@@ -227,7 +234,7 @@ fun HomeScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "$days Gün",
+                                        text = strings.chartDays.replace("{days}", days.toString()),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                         color = tabTextColor

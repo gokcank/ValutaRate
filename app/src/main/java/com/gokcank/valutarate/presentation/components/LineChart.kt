@@ -20,6 +20,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gokcank.valutarate.data.local.entity.HistoricalRateEntity
+import com.gokcank.valutarate.presentation.localization.LocalAppStrings
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -29,10 +30,13 @@ fun LineChart(
     modifier: Modifier = Modifier,
     lineColor: Color = MaterialTheme.colorScheme.primary
 ) {
+    val strings = LocalAppStrings.current
+    val chartLocale = remember(strings.languageCode) { Locale.forLanguageTag(strings.languageCode) }
+
     if (data.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
             Text(
-                text = "Geçmiş veri bulunamadı.",
+                text = strings.noHistoricalData,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
                 style = MaterialTheme.typography.bodyMedium
             )
@@ -78,7 +82,7 @@ fun LineChart(
                             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
                         )
                         Text(
-                            text = String.format(Locale.getDefault(), "₺%.4f", selectedItem.rate),
+                            text = String.format(chartLocale, "₺%.4f", selectedItem.rate),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = lineColor
@@ -87,7 +91,7 @@ fun LineChart(
                 }
             } else {
                 Text(
-                    text = "Detay için grafiğe dokunun",
+                    text = strings.tapChartForDetails,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f)
                 )
@@ -241,7 +245,7 @@ fun LineChart(
         ) {
             if (data.isNotEmpty()) {
                 val inputFormat = SimpleDateFormat("dd.MM.yyyy", Locale.US)
-                val outputFormat = SimpleDateFormat("dd MMM", Locale.getDefault())
+                val outputFormat = SimpleDateFormat("dd MMM", chartLocale)
 
                 val firstDateStr = data.first().date
                 val firstDateText = try {

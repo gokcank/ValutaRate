@@ -2,7 +2,6 @@ package com.gokcank.valutarate.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,16 +16,18 @@ import com.gokcank.valutarate.ui.theme.GlassBorderDark
 import com.gokcank.valutarate.ui.theme.GlassBorderLight
 import com.gokcank.valutarate.ui.theme.GlassSurfaceDark
 import com.gokcank.valutarate.ui.theme.GlassSurfaceLight
+import com.gokcank.valutarate.ui.theme.LocalIsDarkTheme
 
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(16.dp),
-    isDarkTheme: Boolean = isSystemInDarkTheme(),
+    isDarkTheme: Boolean = LocalIsDarkTheme.current,
     useGradientBorder: Boolean = true,
+    containerColor: Color? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val surfaceColor = if (isDarkTheme) GlassSurfaceDark else GlassSurfaceLight
+    val surfaceColor = containerColor ?: if (isDarkTheme) GlassSurfaceDark else GlassSurfaceLight
 
     val borderModifier = if (useGradientBorder) {
         val borderBrush = if (isDarkTheme) {
