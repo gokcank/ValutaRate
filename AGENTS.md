@@ -38,7 +38,7 @@ indicative rates, ad-free with offline cache and TR/EN/DE/FR UI.
 
 ## Status (as of 2026-12-07)
 - Project status: **active** (source of truth: the brain page).
-- `v1.3.1` (`versionCode = 8`), ad-free release submitted to Google Play production review (Play production currently at `v1.3.0` / `7`).
+- `v1.3.1` (`versionCode = 8`), ad-free release live on Google Play in production.
 - Tests are minimal (one unit test file, one instrumented test).
 
 ## Open items
