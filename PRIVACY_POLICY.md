@@ -1,17 +1,16 @@
 # Valuta Rate (Döviz Çevirici) - Gizlilik Politikası (Privacy Policy)
 
-Son Güncelleme: 29 Haziran 2026
+Son Güncelleme: 7 Aralık 2026
 
-Hasan Gökcan Kahraman ("Geliştirici"), Valuta Rate / Döviz Çevirici ("Uygulama") uygulamasını ücretsiz, reklam destekli bir uygulama olarak sunmaktadır. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılması amaçlanmıştır.
+Hasan Gökcan Kahraman ("Geliştirici"), Valuta Rate / Döviz Çevirici ("Uygulama") uygulamasını ücretsiz ve reklamsız bir uygulama olarak sunmaktadır. Bu HİZMET, Geliştirici tarafından ücretsiz olarak sağlanmaktadır ve olduğu gibi kullanılması amaçlanmıştır.
 
 Bu sayfa, Uygulamamızı kullanan kişileri, kişisel bilgilerin toplanması, kullanılması ve ifşa edilmesiyle ilgili politikalarımız hakkında bilgilendirmek için kullanılmaktadır.
 
-**Bilgi Toplama ve Kullanım:** Valuta Rate, adınız, telefon numaranız veya e-posta adresiniz gibi sizi doğrudan tanımlayabilecek hiçbir kişisel veriyi kendi sunucularında toplamaz, kaydetmez veya üçüncü şahıslara satmaz. Uygulamanın temel işlevi olan döviz kurlarını çevirme işlemi için gerekli veriler, Türkiye Cumhuriyet Merkez Bankası (TCMB) gibi halka açık, güvenilir finansal veri sağlayıcılarından anlık olarak çekilir. Bu işlemler sırasında kişisel verileriniz hiçbir şekilde kullanılmaz veya işlenmez.
+**Bilgi Toplama ve Kullanım:** Valuta Rate, adınız, telefon numaranız, e-posta adresiniz, konumunuz veya reklam kimliğiniz gibi sizi tanımlayabilecek hiçbir kişisel veriyi toplamaz, kaydetmez veya üçüncü şahıslarla paylaşmaz. Uygulama içinde reklam veya üçüncü taraf analiz/izleme SDK'sı bulunmaz.
 
-**Üçüncü Taraf Hizmetleri:** Uygulamamız, hizmetlerimizi sunabilmek, hataları gidermek ve reklam gösterebilmek amacıyla üçüncü taraf hizmet sağlayıcıları kullanır. Bu sağlayıcılar, cihazınızla ilgili anonim kullanım verilerini ve reklam kimliklerini toplayabilir. Kullandığımız üçüncü taraf hizmet sağlayıcılarının gizlilik politikalarına aşağıdaki bağlantılardan ulaşabilirsiniz:
+**Ağ İstekleri ve Yerel Depolama:** Uygulamanın temel işlevi olan döviz kurlarını çevirme işlemi için gerekli veriler, Türkiye Cumhuriyet Merkez Bankası'nın (TCMB) halka açık resmi kur akışından (`www.tcmb.gov.tr`) HTTPS üzerinden çekilir. Çekilen kurlar ve tema/dil/favori tercihleriniz yalnızca cihazınızda yerel olarak saklanır.
 
-* Google Play Hizmetleri
-* Google AdMob
+**Üçüncü Taraf Hizmetleri:** Uygulamamızda reklam ağı veya üçüncü taraf veri toplayıcı hizmetler kullanılmamaktadır. Uygulama yalnızca Google Play üzerinden dağıtılır.
 
 **Çocukların Gizliliği:** Bu Hizmetler 13 yaşın altındaki hiç kimseye hitap etmemektedir. 13 yaşın altındaki çocuklardan bilerek kişisel olarak tanımlanabilir bilgiler toplamıyoruz.
 

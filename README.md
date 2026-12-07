@@ -49,14 +49,8 @@ To run this project locally, clone the repository and open it in Android Studio.
 - JDK 17
 - Android SDK 36
 
-### Security Configuration
-For security reasons, signing credentials and private API/AdMob keys are not committed to this repository. To compile the project locally, create a `local.properties` file in the root directory and add the following default configuration:
-
-```properties
-ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713
-ADMOB_BANNER_AD_UNIT_ID=ca-app-pub-3940256099942544/6300978111
-ADMOB_INTERSTITIAL_AD_UNIT_ID=ca-app-pub-3940256099942544/1033173712
-```
+### Build & Signing Configuration
+Debug builds compile out of the box without any `local.properties` secrets. Signing credentials (`KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) for release bundles are kept in a local git-ignored `local.properties` file and are never committed to this repository.
 
 ## 🤝 Contribution
 Feedback, bug reports, and pull requests are always welcome! Feel free to open an issue if you encounter any problems or have feature requests.

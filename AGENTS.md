@@ -1,7 +1,7 @@
 # ValutaRate
 
 Android currency tracker and converter (`com.gokcank.valutarate`) built on the Central Bank of Turkey's (TCMB) official
-indicative rates, with offline cache, banner ads and TR/EN/DE/FR UI.
+indicative rates, ad-free with offline cache and TR/EN/DE/FR UI.
 
 ## Build & test
 - JDK 17; AGP 8.7.3; Gradle wrapper 9.1.0; compile/target SDK 36, minSdk 26.
@@ -11,15 +11,15 @@ indicative rates, with offline cache, banner ads and TR/EN/DE/FR UI.
 - Lint: `./gradlew lint` (non-blocking: `abortOnError = false`)
 - CI: `.github/workflows/android_ci.yml` (testDebugUnitTest + assembleDebug on push/PR to `master`/`main`).
 - Default branch is `master`.
-- `local.properties` keys read by the build: `ADMOB_APP_ID`, `ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`,
-  `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Keystore path is `app/valutarate.jks` (git-ignored).
-  Without them: Google test ad IDs, and the release build is unsigned.
+- `local.properties` keys read by the build: `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Keystore path is
+  `app/valutarate.jks` (git-ignored). Without them, the release build is unsigned.
+- Git: permanent agent push grant for verified commits on `master` (project exception to global no-push rule, 2026-12-07).
 
 ## Layout
 - Clean Architecture + MVVM + Hilt under `app/src/main/java/com/gokcank/valutarate/`:
   `data/` (Retrofit/OkHttp, `remote/tcmb/` XML feed + parser, Room cache), `domain/`, `presentation/`
-  (`screens/`, `components/` incl. `GlassCard`, `LineChart`, `Sparkline`; `ads/`; `localization/`; `navigation/`), `di/`.
-- The live theme is `ui/theme/`; `presentation/theme/` is an empty leftover.
+  (`screens/`, `components/` incl. `GlassCard`, `LineChart`, `Sparkline`; `localization/`; `navigation/`), `di/`.
+- Theme lives in `ui/theme/`.
 - UI strings live in `presentation/localization/AppStrings.kt` (TR, EN, DE, FR, switchable at runtime), not in
   `res/values*/strings.xml`. Add every new string in all four languages.
 
@@ -30,21 +30,21 @@ indicative rates, with offline cache, banner ads and TR/EN/DE/FR UI.
 - No XML on weekends/holidays: step back day by day to the last published date; never hard-code a holiday calendar.
 - Rates are fixed at 15:30 Turkey time; before that, show the previous business day. Show a static timestamp, no countdown.
 - Charts are custom Compose Canvas (`LineChart`, `Sparkline`); do not add a chart library.
-- Ads: adaptive bottom banners only, behind the UMP consent flow. No interstitial or rewarded ads.
+- Ad-free app: do not add AdMob/UMP SDKs or `AD_ID` permissions.
 - R8 full mode is on: every Room entity/DAO, Retrofit model and serialized class needs keep rules in `app/proguard-rules.pro`.
 - Bottom sheets open immediately with a shimmer; data loads after.
 - Play Console "What's new": max 500 characters per language; write TR, EN, DE, FR, ~150–250 characters each.
 - Commit messages: conventional commits (`feat(ui): ...`, `fix(chart): ...`).
 
-## Status (as of 2026-11-07)
-- Project status: **maintenance** (set 2026-11-18; source of truth: the brain page).
-- v1.3.0 (`versionCode = 7`), published on Google Play per project notes. Last code change 2026-08-25.
+## Status (as of 2026-12-07)
+- Project status: **active** (source of truth: the brain page).
+- v1.3.0 (`versionCode = 7`), live on Google Play in production; ad-free cleanup in progress.
 - Tests are minimal (one unit test file, one instrumented test).
 
 ## Open items
-- Without signing values the release build comes out unsigned; add a debug-signing fallback.
+- Evaluate AGP 9.0+ / R8 optimization upgrade after ad-free cleanup.
 - UI micro-polish of the Converter and chart bottom sheet.
-- Backlog, only on request: crypto rates, home-screen widget, rate alerts, ad-free premium.
+- Backlog, only on request: crypto rates, home-screen widget, rate alerts.
 
 ## More context
 Background, decisions and history are in the second brain: `/home/gokcank/ikinci-beyin/projects/valutarate.md` (read on demand).

@@ -25,13 +25,6 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Create local.properties
-        run: |
-          touch local.properties
-          echo "ADMOB_APP_ID=ca-app-pub-3940256099942544~3347511713" >> local.properties
-          echo "ADMOB_BANNER_AD_UNIT_ID=ca-app-pub-3940256099942544/6300978111" >> local.properties
-          echo "ADMOB_INTERSTITIAL_AD_UNIT_ID=ca-app-pub-3940256099942544/1033173712" >> local.properties
-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 

@@ -137,10 +137,6 @@ dependencies {
   // DataStore
   implementation(libs.androidx.datastore.preferences)
 
-  // Vico Charts
-  implementation(libs.vico.compose)
-  implementation(libs.vico.compose.m3)
-
   // Coil
   implementation(libs.coil.compose)
 }
