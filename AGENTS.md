@@ -4,7 +4,7 @@ Android currency tracker and converter (`com.gokcank.valutarate`) built on the C
 indicative rates, ad-free with offline cache and TR/EN/DE/FR UI.
 
 ## Build & test
-- JDK 17; AGP 8.7.3; Gradle wrapper 9.1.0; compile/target SDK 36, minSdk 26.
+- JDK 17; AGP 9.0.1; Gradle wrapper 9.1.0; compile/target SDK 36, minSdk 26.
 - Debug APK: `./gradlew assembleDebug`
 - Release AAB: `./gradlew bundleRelease` (R8 full mode, resource shrinking, full native debug symbols)
 - Unit tests: `./gradlew testDebugUnitTest`
@@ -38,12 +38,11 @@ indicative rates, ad-free with offline cache and TR/EN/DE/FR UI.
 
 ## Status (as of 2026-12-07)
 - Project status: **active** (source of truth: the brain page).
-- v1.3.0 (`versionCode = 7`), live on Google Play in production; ad-free cleanup in progress.
+- v1.3.1 (`versionCode = 8`), ad-free release ready for Google Play (Play production currently at `v1.3.0` / `7`).
 - Tests are minimal (one unit test file, one instrumented test).
 
 ## Open items
-- Evaluate AGP 9.0+ / R8 optimization upgrade after ad-free cleanup.
-- UI micro-polish of the Converter and chart bottom sheet.
+- UI micro-polish of the Converter screen.
 - Backlog, only on request: crypto rates, home-screen widget, rate alerts.
 
 ## More context
